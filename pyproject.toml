@@ -7,7 +7,15 @@ authors = [
     { name = "Shivangi-121", email = "shivangishaurya374@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "ipykernel>=7.4.0",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-google-genai>=4.6.1",
+    "langchain-groq>=1.2.1",
+    "langchain-openai>=1.8.11",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 agentic-ai-learning = "agentic_ai_learning:main"
