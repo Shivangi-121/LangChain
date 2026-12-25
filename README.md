@@ -4,42 +4,32 @@
 [![LangChain](https://img.shields.io/badge/LangChain-1.x-1C3C3C)](https://python.langchain.com/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
 
-A practical workspace for learning LangChain and agentic AI development with Python. The repository includes guided Jupyter notebooks covering LangChain fundamentals and chat model integrations for OpenAI, Google Gemini, and GROQ.
+This repository is for learning and exploring LangChain and agentic AI development in Python. I use these notebooks to study the concepts, experiment with practical implementations, and dive deeper into building AI agents. The examples progress from LangChain fundamentals and model provider integrations to tool calling, message handling, structured output, agents, and middleware.
 
-## Table of Contents
+## Learning Objectives
 
-- [Overview](#overview)
-- [Repository Structure](#repository-structure)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Notebooks](#notebooks)
-- [Dependencies](#dependencies)
-- [Security](#security)
-- [Contributing](#contributing)
-- [License](#license)
+By working through the notebooks, you will learn how to:
 
-## Overview
-
-This project is designed as a hands-on LangChain learning environment. It demonstrates how to:
-
-- Initialize and invoke LangChain chat models
-- Connect applications to OpenAI, Google Gemini, and GROQ
-- Load provider credentials securely with `python-dotenv`
-- Explore LangChain agents and core concepts in Jupyter notebooks
-- Experiment with model integrations using a consistent Python environment
-
-> [!NOTE]
-> This repository is intended for educational and experimentation purposes. Model availability, pricing, and provider APIs may change independently of this project.
+- Initialize chat models and invoke them consistently with LangChain
+- Integrate OpenAI, Google Gemini, and GROQ models
+- Build agents that can use external tools
+- Design and execute tool-calling loops
+- Work with human, AI, system, and tool messages
+- Generate validated Pydantic, TypedDict, and dataclass outputs
+- Add summarization, approval, and human-in-the-loop middleware
+- Apply streaming and batch model execution
 
 ## Repository Structure
 
 ```text
 LangChain/
 ├── updatedlangchain/
-│   ├── 1-langchainintro.ipynb
-│   └── 2-modelintegration.ipynb
+│   ├── 1-langchainintro.ipynb       # LangChain and agent fundamentals
+│   ├── 2-modelintegration.ipynb     # OpenAI, Gemini, and GROQ
+│   ├── 3-tools.ipynb                # Tool definitions and execution loops
+│   ├── 4-messages.ipynb             # LangChain message types
+│   ├── 5-structuredoutput.ipynb     # Schemas and parsed responses
+│   └── 6-middleware.ipynb           # Agent middleware patterns
 ├── src/
 │   └── agentic_ai_learning/
 ├── pyproject.toml
@@ -49,45 +39,49 @@ LangChain/
 
 ## Prerequisites
 
-Before getting started, install:
-
-- [Python 3.12 or newer](https://www.python.org/downloads/)
-- [Jupyter Notebook or JupyterLab](https://jupyter.org/install)
-- [Git](https://git-scm.com/)
+- Python 3.12 or newer
+- Jupyter Notebook or JupyterLab
+- Git
 - [uv](https://docs.astral.sh/uv/) (recommended) or `pip`
-
-An API key is required for each model provider you intend to use.
+- API credentials for the providers used in the selected notebook
 
 ## Installation
 
-### 1. Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Shivangi-121/LangChain.git
 cd LangChain
 ```
 
-### 2. Create the environment
-
-Using `uv`:
+### Recommended Setup with uv
 
 ```bash
 uv sync
+uv run --with jupyter jupyter notebook
 ```
 
-Using Python and `pip`:
+### Alternative Setup with pip
 
 ```bash
 python -m venv .venv
+
+# Windows
 .venv\Scripts\activate
+
+# macOS or Linux
+# source .venv/bin/activate
+
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip install jupyter
 python -m ipykernel install --user --name langchain-learning
+python -m jupyter notebook
 ```
 
-## Configuration
+## API Configuration
 
-Create a `.env` file in the repository root.
+Create a `.env` file in the repository root. The notebooks use `python-dotenv` to load credentials at runtime.
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
@@ -95,30 +89,32 @@ GOOGLE_API_KEY=your_google_api_key
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Add only the credentials required for the providers used in a particular notebook. The notebooks use `python-dotenv` to load these values at runtime.
+Configure only the provider credentials required for the notebook you are running. Do not commit the `.env` file or notebook output containing secrets.
 
-## Usage
+## Running the Notebooks
 
-Launch Jupyter from the repository root:
+1. Start Jupyter from the repository root.
+2. Open a notebook in `updatedlangchain/`.
+3. Select the project environment as the notebook kernel.
+4. Run cells in numerical and top-to-bottom order.
+5. Review the provider-specific setup before executing model calls.
 
-```bash
-jupyter notebook
-```
+Model calls may incur provider usage costs and require internet access.
 
-If a named kernel was installed with the `pip` setup, select **langchain-learning** in the notebook's kernel menu.
+## Notebook Guide
 
-Open a notebook from `updatedlangchain/`, then run its cells in order. Some cells may make external API calls and require valid credentials and an active network connection.
-
-## Notebooks
-
-| Notebook | Description |
-| --- | --- |
-| [1-langchainintro.ipynb](updatedlangchain/1-langchainintro.ipynb) | Introduces LangChain concepts, chat models, and agent usage. |
-| [2-modelintegration.ipynb](updatedlangchain/2-modelintegration.ipynb) | Demonstrates model integration with OpenAI, Google Gemini, and GROQ. |
+| Notebook | Topic | Key Concepts |
+| --- | --- | --- |
+| [1-langchainintro.ipynb](updatedlangchain/1-langchainintro.ipynb) | LangChain foundations | LangChain V1, chat models, agents, basic tool use |
+| [2-modelintegration.ipynb](updatedlangchain/2-modelintegration.ipynb) | Model providers | OpenAI, Google Gemini, GROQ, streaming, batching |
+| [3-tools.ipynb](updatedlangchain/3-tools.ipynb) | Tool calling | `@tool`, tool binding, tool calls, tool execution loops |
+| [4-messages.ipynb](updatedlangchain/4-messages.ipynb) | Message handling | System, human, AI, and tool messages |
+| [5-structuredoutput.ipynb](updatedlangchain/5-structuredoutput.ipynb) | Structured output | Pydantic, TypedDict, dataclasses, parsed responses |
+| [6-middleware.ipynb](updatedlangchain/6-middleware.ipynb) | Agent middleware | Summarization, human approval, edit, reject, and context control |
 
 ## Dependencies
 
-Core project dependencies are managed in [`pyproject.toml`](pyproject.toml):
+The project dependencies are declared in [`pyproject.toml`](pyproject.toml):
 
 - `langchain`
 - `langchain-community`
@@ -128,25 +124,13 @@ Core project dependencies are managed in [`pyproject.toml`](pyproject.toml):
 - `python-dotenv`
 - `ipykernel`
 
-Dependency versions are reproducible through [`uv.lock`](uv.lock).
+Use [`uv.lock`](uv.lock) for a reproducible `uv` environment. [`requirements.txt`](requirements.txt) provides a pip-compatible dependency list.
 
-## Security
+## Security and Data Handling
 
-- Never commit API keys or `.env` files.
-- Remove secrets from notebook output before sharing or committing notebooks.
-- Use separate API keys for development and production workloads.
-- Revoke exposed credentials immediately and replace them with new keys.
+- Never commit API keys, `.env` files, or credentials.
+- Review notebook outputs before committing them.
+- Use provider API quotas and model access controls appropriately.
+- Remove secrets from generated notebooks or logs before sharing.
+- Rotate any credential that may have been exposed.
 
-## Contributing
-
-Contributions are welcome.
-
-1. Create a focused branch for your change.
-2. Add or update a notebook with clear setup and usage instructions.
-3. Keep credentials, secrets, and generated outputs out of the commit.
-4. Use Markdown headings and concise explanations to keep examples easy to follow.
-5. Submit a pull request describing the change and motivation.
-
-## License
-
-No license has been specified for this repository. Copyright terms should be clarified before reuse or redistribution.
